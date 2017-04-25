@@ -46,31 +46,31 @@ http://www.lfd.uci.edu/~gohlke/pythonlibs/#scipy
 `cd jsonrpc-calculator`  
 `virtualenv venv`  
 `venv¥Scripts¥activate`  
-※copy & Paste の実行でErrorが出る場合、手入力を実施(rami2076)
-PowerShellの先頭に、(venv)と表示されればOKです。
+※copy & Paste の実行でErrorが出る場合、手入力を実施(rami2076)  
+PowerShellの先頭に、(venv)と表示されればOKです。  
 
 ▼依存パッケージをインストールします。$HOME¥Downloadsは、numpy, scipyのバイナリを保存したフォルダです。  
 `pip install --find-links=$HOME¥Downloads -r requirements.txt`
-＜上記を実施した結果下記のようなエラーが出た場合の対処＞
-`required. Get it with "Microsoft Visual C++ Build Tools": http://landinghub.visualstudio.com/visual-cpp-build-tools
-
-    ----------------------------------------
-Command "python setup.py egg_info" failed with error code 1 in C:\Users\nyx\AppData\Local\Temp`
-①Visual Studio 2015/2013 with Python Toolsのインストール
-Visual Studio 2015/2013 with Python Toolsが必要なので以下からアクセスしダウンロードとインストールを実施する。
-Source: http://www.microsoft.com/en-us/download/details.aspx?id=44266
-①-1Visual C++ 2015 Build Toolsのインストール
-上記をインストールできない場合はVisual C++ 2015 Build Toolsが必要なのでダウンロードとインストールを実施する。
-Visual C++ 2015 Build Toolsが安定版であるので推奨です。(2017/4/25現在)
-Source: http://landinghub.visualstudio.com/visual-cpp-build-tools
-②numpy, scipyをライブラリに追加する。
-個別に追加する方法を記す。
-`pip install $home\Downloads\scipy-0.19.0-cp36-cp36m-win_amd64.whl`
-`pip install $home\Downloads\numpy-1.12.1+mkl-cp36-cp36m-win_amd64.whl`
-(rami2076)
-
-
-
+＜上記を実施した結果下記のようなエラーが出た場合の対処＞  
+`required. Get it with "Microsoft Visual C++ Build Tools": http://landinghub.visualstudio.com/visual-cpp-build-tools  
+  
+    ----------------------------------------  
+Command "python setup.py egg_info" failed with error code 1 in C:\Users\nyx\AppData\Local\Temp`  
+①Visual Studio 2015/2013 with Python Toolsのインストール  
+Visual Studio 2015/2013 with Python Toolsが必要なので以下からアクセスしダウンロードとインストールを実施する。  
+Source: http://www.microsoft.com/en-us/download/details.aspx?id=44266  
+①-1Visual C++ 2015 Build Toolsのインストール  
+上記をインストールできない場合はVisual C++ 2015 Build Toolsが必要なのでダウンロードとインストールを実施する。  
+Visual C++ 2015 Build Toolsが安定版であるので推奨です。(2017/4/25現在)  
+Source: http://landinghub.visualstudio.com/visual-cpp-build-tools  
+②numpy, scipyをライブラリに追加する。  
+個別に追加する方法を記す。  
+`pip install $home\Downloads\scipy-0.19.0-cp36-cp36m-win_amd64.whl`  
+`pip install $home\Downloads\numpy-1.12.1+mkl-cp36-cp36m-win_amd64.whl`  
+(rami2076)  
+  
+  
+  
 ▼herokuをローカルで実行し、サーバー環境をエミュレートできます。  
 `heroku local -f Procfile.windows`
 
