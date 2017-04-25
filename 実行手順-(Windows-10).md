@@ -50,8 +50,8 @@ http://www.lfd.uci.edu/~gohlke/pythonlibs/#scipy
 PowerShellの先頭に、(venv)と表示されればOKです。  
 
 ▼依存パッケージをインストールします。$HOME¥Downloadsは、numpy, scipyのバイナリを保存したフォルダです。  
-`pip install --find-links=$HOME¥Downloads -r requirements.txt`　　
-＜上記を実施した結果下記のようなエラーが出た場合の対処＞  
+`pip install --find-links=$HOME¥Downloads -r requirements.txt`  
+▼＜上記を実施した結果下記のようなエラーが出た場合の対処＞  
 `required. Get it with "Microsoft Visual C++ Build Tools": http://landinghub.visualstudio.com/visual-cpp-build-tools  
   
     ----------------------------------------  
