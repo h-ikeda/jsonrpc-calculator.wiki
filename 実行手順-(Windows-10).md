@@ -52,10 +52,10 @@ PowerShellの先頭に、(venv)と表示されればOKです。
 ▼依存パッケージをインストールします。$HOME¥Downloadsは、numpy, scipyのバイナリを保存したフォルダです。  
 `pip install --find-links=$HOME¥Downloads -r requirements.txt`  
 ▼＜上記を実施した結果下記のようなエラーが出た場合の対処＞  
-`required. Get it with "Microsoft Visual C++ Build Tools": http://landinghub.visualstudio.com/visual-cpp-build-tools  
+`required. Get it with "Microsoft Visual C++ Build Tools": http://landinghub.visualstudio.com/visual-cpp-build-tools`  
   
-    ----------------------------------------  
-Command "python setup.py egg_info" failed with error code 1 in C:\Users\nyx\AppData\Local\Temp`  
+`    ----------------------------------------`  
+`Command "python setup.py egg_info" failed with error code 1 in C:\Users\nyx\AppData\Local\Temp`    
 ①Visual Studio 2015/2013 with Python Toolsのインストール  
 Visual Studio 2015/2013 with Python Toolsが必要なので以下からアクセスしダウンロードとインストールを実施する。  
 Source: http://www.microsoft.com/en-us/download/details.aspx?id=44266  
