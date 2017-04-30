@@ -42,32 +42,33 @@ http://www.lfd.uci.edu/~gohlke/pythonlibs/#scipy
 ▼スクリプトの実行ポリシーを変更します。デフォルトでは全てのスクリプトが実行できないようになっていますが、下記のコマンドによってローカルスクリプトは無条件で実行可能となり、インターネットからダウンロードされたスクリプトには署名が要求されるようになります。  
 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
 
-▼ダウンロードして作成されたフォルダに移動し、仮想環境で作業できるようにします。  
+▼ダウンロードして作成されたフォルダに移動し、仮想環境で作業できるようにします。(コマンドをCopy & Paste の実行でErrorが出る場合は、手入力で実行してください。)  
 `cd jsonrpc-calculator`  
 `virtualenv venv`  
-`venv¥Scripts¥activate`  
-※copy & Paste の実行でErrorが出る場合、手入力を実施(rami2076)  
-PowerShellの先頭に、(venv)と表示されればOKです。  
+`venv¥Scripts¥activate`
+
+PowerShellの先頭に、(venv)と表示されればOKです。
 
 ▼依存パッケージをインストールします。$HOME¥Downloadsは、numpy, scipyのバイナリを保存したフォルダです。  
-`pip install --find-links=$HOME¥Downloads -r requirements.txt`  
-▼＜上記を実施した結果下記のようなエラーが出た場合の対処＞  
-`required. Get it with "Microsoft Visual C++ Build Tools": http://landinghub.visualstudio.com/visual-cpp-build-tools`  
-  
-`    ----------------------------------------`  
-`Command "python setup.py egg_info" failed with error code 1 in C:\Users\nyx\AppData\Local\Temp`    
-①Visual Studio 2015/2013 with Python Toolsのインストール  
-Visual Studio 2015/2013 with Python Toolsが必要なので以下からアクセスしダウンロードとインストールを実施する。  
-Source: http://www.microsoft.com/en-us/download/details.aspx?id=44266  
-①-1Visual C++ 2015 Build Toolsのインストール  
-上記をインストールできない場合はVisual C++ 2015 Build Toolsが必要なのでダウンロードとインストールを実施する。  
-Visual C++ 2015 Build Toolsが安定版であるので推奨です。(2017/4/25現在)  
-Source: http://landinghub.visualstudio.com/visual-cpp-build-tools  
-②numpy, scipyをライブラリに追加する。  
-個別に追加する方法を記す。  
-`pip install $home\Downloads\scipy-0.19.0-cp36-cp36m-win_amd64.whl`  
-`pip install $home\Downloads\numpy-1.12.1+mkl-cp36-cp36m-win_amd64.whl`  
-(rami2076)  
+`pip install --find-links=$HOME¥Downloads -r requirements.txt`
+> ▼上記を実施した結果下記のようなエラーが出た場合の対処
+> ```
+> required. Get it with "Microsoft Visual C++ Build Tools": http://landinghub.visualstudio.com/visual-cpp-build-tools
+> ----------------------------------------
+> Command "python setup.py egg_info" failed with error code 1 in C:\Users\nyx\AppData\Local\Temp
+> ```    
+> 1. Visual Studio 2015/2013 with Python Toolsのインストール  
+> Visual Studio 2015/2013 with Python Toolsが必要なので以下からアクセスしダウンロードとインストールを実施する。  
+> Source: http://www.microsoft.com/en-us/download/details.aspx?id=44266  
+>> ▼上記をインストールできない場合はVisual C++ 2015 Build Toolsが必要なのでダウンロードとインストールを実施する。  
+>> Visual C++ 2015 Build Toolsが安定版であるので推奨です。(2017/4/25現在)  
+>> Source: http://landinghub.visualstudio.com/visual-cpp-build-tools  
+> 2. numpy, scipyをライブラリに追加する。  
+> 個別に追加する方法を記す。  
+> `pip install $home\Downloads\scipy-0.19.0-cp36-cp36m-win_amd64.whl`  
+> `pip install $home\Downloads\numpy-1.12.1+mkl-cp36-cp36m-win_amd64.whl`
+>
+> (rami2076)  
   
   
   
@@ -89,7 +90,7 @@ HTTPリクエストを投げるだけであれば、無料で利用できます�
 ![](https://www.evernote.com/shard/s42/sh/71f4c61f-8da7-4c72-87ea-0d191fef75a3/6baec9fa6a73a6901b18e8815005c165/res/bd242279-4304-4e5b-90c7-ce4d022de34e/写真.png?resizeSmall&width=832)
 
 ▼ http://localhost:5000 に、下記のJSONをPOSTします。  
-`{"jsonrpc":"2.0","id":"249teg25e","method":"frame_calculate","params":{"model":{"nodes":[{"recid":0,"x":0,"y":0,"z":0},{"recid":1,"x":0,"y":0,"z":1}],"lines":[{"recid":0,"n1":0,"n2":1,"EA":1}],"boundaries":[{"recid":0,"node":0,"x":true,"y":true,"z":true,"rx":true,"ry":true,"rz":true},{"recid":1,"node":1,"x":true,"y":true,"z":0,"rx":true,"ry":true,"rz":true}],"nodeLoads":[{"recid":0,"node":1,"x":0,"y":1,"z":1,"rx":0,"ry":0,"rz":-1}]}}}`
+`{"jsonrpc":"2.0","id":"249teg25e","method":"frame.calculate","params":{"model":{"nodes":{"0":{"x":0,"y":0,"z":0},"1":{"x":0,"y":0,"z":1}},"lines":{"0":{"n1":0,"n2":1,"EA":1}},"boundaries":{"0":{"node":0,"x":true,"y":true,"z":true,"rx":true,"ry":true,"rz":true},"1":{"node":1,"x":true,"y":true,"z":0,"rx":true,"ry":true,"rz":true}},"nodeLoads":{"0":{"node":1,"x":0,"y":1,"z":1,"rx":0,"ry":0,"rz":-1}}}}}`
 
 ![](https://www.evernote.com/shard/s42/sh/71f4c61f-8da7-4c72-87ea-0d191fef75a3/6baec9fa6a73a6901b18e8815005c165/res/ff90d1ef-46db-410e-a3f2-bbbe70fc0dc9/写真.png?resizeSmall&width=832)
 
