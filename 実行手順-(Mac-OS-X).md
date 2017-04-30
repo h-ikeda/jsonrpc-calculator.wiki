@@ -17,7 +17,7 @@ https://devcenter.heroku.com/articles/heroku-cli
 ▼仮想環境マネージャ(virtualenv)のインストール  
 `sudo pip install virtualenv`
 
-▼コードを取得 (ホームディレクトリにダウンロードする場合。"~"はホームディレクトリの意味。)  
+▼コードを取得 (ホームディレクトリにダウンロードする場合。"~"はホームディレクトリの意味。スペースを含むパスにcloneしないでください。pipはスペースを含むパスにライブラリをインストールしてくれません!)  
 `cd ~`  
 `git clone https://github.com/1stop-st/jsonrpc-calculator.git`
 
@@ -39,7 +39,7 @@ https://devcenter.heroku.com/articles/heroku-cli
 
 新しくターミナルを起動して、  
 ▼localhostのポート5000にJSONリクエストをPOSTします。  
-`curl -g http://localhost:5000 -d '{"jsonrpc":"2.0","id":"249teg25e","method":"frame_calculate","params":{"model":{"nodes":[{"recid":0,"x":0,"y":0,"z":0},{"recid":1,"x":0,"y":0,"z":1}],"lines":[{"recid":0,"n1":0,"n2":1,"EA":1}],"boundaries":[{"recid":0,"node":0,"x":true,"y":true,"z":true,"rx":true,"ry":true,"rz":true},{"recid":1,"node":1,"x":true,"y":true,"z":0,"rx":true,"ry":true,"rz":true}],"nodeLoads":[{"recid":0,"node":1,"x":0,"y":1,"z":1,"rx":0,"ry":0,"rz":-1}]}}}'`  
+`curl -g http://localhost:5000 -d '{"jsonrpc":"2.0","id":"249teg25e","method":"frame.calculate","params":{"model":{"nodes":{"0":{"x":0,"y":0,"z":0},"1":{"x":0,"y":0,"z":1}},"lines":{"0":{"n1":"0","n2":"1","section":"0","material":"0"}},"boundaries":{"0":{"node":"0","x":true,"y":true,"z":true,"rx":true,"ry":true,"rz":true},"1":{"node":"1","x":true,"y":true,"z":0,"rx":true,"ry":true,"rz":true}},"sections":{"0":{"shape":"H","H":1,"B":1,"tw":0.1,"tf":0.1}},"materials":{"0":{"E":1,"G":1}},"nodeLoads":{"0":{"node":1,"x":0,"y":1,"z":1,"rx":0,"ry":0,"rz":-1}}}}}'`  
 =>
 `{"jsonrpc": "2.0", "result": {"displacements": {"1": {"z": 1.0}}}, "id": "249teg25e"}`  
 と返ってくれば、通信成功です。
