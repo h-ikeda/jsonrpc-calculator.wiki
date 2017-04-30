@@ -90,7 +90,7 @@ HTTPリクエストを投げるだけであれば、無料で利用できます�
 ![](https://www.evernote.com/shard/s42/sh/71f4c61f-8da7-4c72-87ea-0d191fef75a3/6baec9fa6a73a6901b18e8815005c165/res/bd242279-4304-4e5b-90c7-ce4d022de34e/写真.png?resizeSmall&width=832)
 
 ▼ http://localhost:5000 に、下記のJSONをPOSTします。  
-`{"jsonrpc":"2.0","id":"249teg25e","method":"frame.calculate","params":{"model":{"nodes":{"0":{"x":0,"y":0,"z":0},"1":{"x":0,"y":0,"z":1}},"lines":{"0":{"n1":0,"n2":1,"EA":1}},"boundaries":{"0":{"node":0,"x":true,"y":true,"z":true,"rx":true,"ry":true,"rz":true},"1":{"node":1,"x":true,"y":true,"z":0,"rx":true,"ry":true,"rz":true}},"nodeLoads":{"0":{"node":1,"x":0,"y":1,"z":1,"rx":0,"ry":0,"rz":-1}}}}}`
+`{"jsonrpc":"2.0","id":"249teg25e","method":"frame.calculate","params":{"model":{"nodes":{"0":{"x":0,"y":0,"z":0},"1":{"x":0,"y":0,"z":1}},"lines":{"0":{"n1":"0","n2":"1","section":"0","material":"0"}},"boundaries":{"0":{"node":"0","x":true,"y":true,"z":true,"rx":true,"ry":true,"rz":true},"1":{"node":"1","x":true,"y":true,"z":0,"rx":true,"ry":true,"rz":true}},"sections":{"0":{"shape":"H","H":1,"B":1,"tw":0.1,"tf":0.1}},"materials":{"0":{"E":1,"G":1}},"nodeLoads":{"0":{"node":1,"x":0,"y":1,"z":1,"rx":0,"ry":0,"rz":-1}}}}}`
 
 ![](https://www.evernote.com/shard/s42/sh/71f4c61f-8da7-4c72-87ea-0d191fef75a3/6baec9fa6a73a6901b18e8815005c165/res/ff90d1ef-46db-410e-a3f2-bbbe70fc0dc9/写真.png?resizeSmall&width=832)
 
